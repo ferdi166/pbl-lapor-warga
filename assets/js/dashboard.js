@@ -3,7 +3,7 @@ const STORE_NAME = 'pengaduan';
 
 function ambilSemuaPengaduan() {
     return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, 1);
+        const request = indexedDB.open(DB_NAME, 2);
 
         request.onupgradeneeded = () => {
             const db = request.result;
@@ -199,9 +199,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function simpanTanggapanPengaduan(id, perubahan) {
     return new Promise((resolve, reject) => {
-        const requestDb = indexedDB.open(DB_NAME, 1);
+        const requestDb = indexedDB.open(DB_NAME, 2);
 
-        requestDb.onerror = () => reject(request.error);
+        requestDb.onerror = () => reject(requestDb.error);
 
         requestDb.onsuccess = () => {
             const db = requestDb.result;

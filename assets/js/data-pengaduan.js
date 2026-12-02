@@ -192,9 +192,9 @@ document.addEventListener('DOMContentLoaded', tampilkanPengaduan);
 
 function simpanTanggapanPengaduan(id, perubahan) {
     return new Promise((resolve, reject) => {
-        const requestDb = indexedDB.open(DB_NAME, 1);
+        const requestDb = indexedDB.open(DB_NAME, 2);
 
-        requestDb.onerror = () => reject(request.error);
+        requestDb.onerror = () => reject(requestDb.error);
 
         requestDb.onsuccess = () => {
             const db = requestDb.result;
